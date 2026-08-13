@@ -1,0 +1,362 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;title&gt;Year 4 Mathathon Hub&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>:root {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--primary: #4F46E5;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--primary-hover: #4338CA;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--secondary: #10B981;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--accent: #F59E0B;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--danger: #EF4444;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--bg: #F3F4F6;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--card-bg: #FFFFFF;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>--text: #1F2937;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>* { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>body { background-color: var(--bg); color: var(--text); padding: 20px; display: flex; justify-content: center; min-height: 100vh; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>#app { width: 100%; max-width: 800px; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Header */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>header { background: var(--card-bg); padding: 20px; border-radius: 16px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>h1 { color: var(--primary); font-size: 1.8rem; display: flex; align-items: center; gap: 8px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.header-stats { display: flex; gap: 15px; background: #EEF2FF; padding: 10px 16px; border-radius: 12px; font-weight: bold; color: var(--primary); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Cards &amp; Grid */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 20px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card { background: var(--card-bg); border-radius: 16px; padding: 20px; text-align: center; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); border: 2px solid transparent; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card:hover { transform: translateY(-4px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); border-color: var(--primary); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card-icon { font-size: 2.5rem; margin-bottom: 8px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card h3 { font-size: 1.2rem; margin-bottom: 6px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.card p { font-size: 0.85rem; color: #6B7280; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Buttons */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn { background: var(--primary); color: white; border: none; padding: 12px 24px; border-radius: 12px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: background 0.2s; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn:hover { background: var(--primary-hover); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn-secondary { background: #E5E7EB; color: var(--text); }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.btn-secondary:hover { background: #D1D5DB; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Game Screen */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.game-container { background: var(--card-bg); border-radius: 16px; padding: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); text-align: center; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.game-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; font-weight: bold; font-size: 1.1rem; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.question-box { font-size: 2.5rem; font-weight: bold; margin: 25px 0; background: #F9FAFB; padding: 20px; border-radius: 16px; border: 2px dashed #E5E7EB; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.answers-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 400px; margin: 0 auto; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.ans-btn { background: #F3F4F6; border: 2px solid #E5E7EB; border-radius: 12px; padding: 16px; font-size: 1.4rem; font-weight: bold; cursor: pointer; transition: all 0.15s; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.ans-btn:hover { background: #EEF2FF; border-color: var(--primary); color: var(--primary); }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Badges Modal */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.badges-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-top: 15px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.badge-item { background: #F9FAFB; border: 1px solid #E5E7EB; border-radius: 12px; padding: 12px; text-align: center; opacity: 0.4; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.badge-item.unlocked { opacity: 1; border-color: var(--accent); background: #FEF3C7; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.badge-icon { font-size: 2rem; margin-bottom: 4px; }</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.badge-title { font-size: 0.8rem; font-weight: bold; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>/* Hidden Utility */</p>
+<p class="p1"><span class="Apple-converted-space">    </span>.hidden { display: none !important; }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="app"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Header --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;header&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h1&gt;🧠 Mathathon Hub&lt;/h1&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="header-stats"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span&gt;🔥 Streak: &lt;span id="streak-count"&gt;0&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span&gt;🏆 Total Solved: &lt;span id="total-solved"&gt;0&lt;/span&gt;&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="btn btn-secondary" onclick="toggleBadges()"&gt;🏅 Badges&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/header&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Menu View --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="menu-view"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2 style="margin-bottom: 16px;"&gt;Choose Your Math Challenge:&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="grid"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card" onclick="startGame('speed')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-icon"&gt;⚡&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;Speed Round&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Answer as many as you can in 60 seconds!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card" onclick="startGame('ninja')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-icon"&gt;🥷&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;Maths Ninja&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;3 Lives. Don't make a mistake!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card" onclick="startGame('dragon')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-icon"&gt;🐉&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;Dragon Battle&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Solve questions to defeat the 100 HP Dragon!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card" onclick="startGame('rocket')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-icon"&gt;🚀&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;Maths Mission&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Get 5 correct answers in a row to launch!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;div class="card" onclick="startGame('brain')"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div class="card-icon"&gt;🧠&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h3&gt;Brain Battle&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;p&gt;Classic practice with mixed Year 4 facts.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Game View --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="game-view" class="game-container hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="game-header"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;button class="btn btn-secondary" onclick="showMenu()"&gt;← Exit&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span id="game-status-tracker"&gt;Score: 0&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;span&gt;Personal Best: &lt;span id="mode-pb"&gt;0&lt;/span&gt; ⭐&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="question-box" id="question-text"&gt;6 + 5 = ?&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="answers-grid" id="answers-container"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>&lt;!-- Buttons dynamically injected --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Summary Screen --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="summary-view" class="game-container hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;🎉 Challenge Complete!&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p style="font-size: 1.2rem;"&gt;Today's Score: &lt;strong id="final-score" style="color:var(--primary);"&gt;0&lt;/strong&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p style="font-size: 1.1rem; margin-top: 5px;"&gt;Personal Best: &lt;strong id="final-pb"&gt;0&lt;/strong&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;p id="pb-celebration" style="color: var(--secondary); font-weight: bold; margin-top: 10px;" class="hidden"&gt;🌟 NEW PERSONAL BEST! AMAZING WORK! 🌟&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="btn" onclick="showMenu()"&gt;Play Another Game&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;!-- Badges Modal --&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div id="badges-view" class="game-container hidden" style="margin-top: 20px;"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;h2&gt;🏅 Your Badges&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="badges-list" id="badges-grid"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;br&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;button class="btn btn-secondary" onclick="toggleBadges()"&gt;Close&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Comprehensive Year 4 Question Bank</p>
+<p class="p1"><span class="Apple-converted-space">  </span>const questionsList = [</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "6 + 5 =", a: 11 }, { q: "2 + 11 =", a: 13 }, { q: "8 + 4 =", a: 12 }, { q: "7 + 5 =", a: 12 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "7 + 4 =", a: 11 }, { q: "11 - 6 =", a: 5 }, { q: "13 - 5 =", a: 8 }, { q: "14 - 9 =", a: 5 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "12 - 7 =", a: 5 }, { q: "15 - 8 =", a: 7 }, { q: "10 + 2 =", a: 12 }, { q: "10 + 9 =", a: 19 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "12 + 1 =", a: 13 }, { q: "11 + 3 =", a: 14 }, { q: "10 + 4 =", a: 14 }, { q: "14 - 11 =", a: 3 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "13 - 12 =", a: 1 }, { q: "15 - 5 =", a: 10 }, { q: "18 - 8 =", a: 10 }, { q: "17 - 7 =", a: 10 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "2 x 3 =", a: 6 }, { q: "3 x 3 =", a: 9 }, { q: "3 x 6 =", a: 18 }, { q: "3 x 7 =", a: 21 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "3 x 5 =", a: 15 }, { q: "10 ÷ 2 =", a: 5 }, { q: "8 ÷ 2 =", a: 4 }, { q: "6 ÷ 2 =", a: 3 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "4 ÷ 2 =", a: 2 }, { q: "12 ÷ 2 =", a: 6 }, { q: "15 + ___ = 50", a: 35 }, { q: "48 + ___ = 50", a: 2 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "36 + ___ = 50", a: 14 }, { q: "27 + ___ = 50", a: 23 }, { q: "25 + ___ = 50", a: 25 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "17 - 4 =", a: 13 }, { q: "13 - 4 =", a: 9 }, { q: "15 - 6 =", a: 9 }, { q: "14 - 6 =", a: 8 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "11 - 7 =", a: 4 }, { q: "5 x 3 =", a: 15 }, { q: "5 x 4 =", a: 20 }, { q: "5 x 5 =", a: 25 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "5 x 10 =", a: 50 }, { q: "5 x 6 =", a: 30 }, { q: "½ of 4 =", a: 2 }, { q: "½ of 10 =", a: 5 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "½ of 8 =", a: 4 }, { q: "½ of 6 =", a: 3 }, { q: "½ of 12 =", a: 6 }, { q: "2 x ___ = 12", a: 6 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "3 x ___ = 9", a: 3 }, { q: "2 x ___ = 10", a: 5 }, { q: "3 x ___ = 15", a: 5 }, { q: "5 x ___ = 15", a: 3 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "3 x 9 =", a: 27 }, { q: "3 x 8 =", a: 24 }, { q: "3 x 11 =", a: 33 }, { q: "3 x 10 =", a: 30 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "15 ÷ 3 =", a: 5 }, { q: "18 ÷ 2 =", a: 9 }, { q: "12 ÷ 3 =", a: 4 }, { q: "18 ÷ 3 =", a: 6 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "8 ÷ 4 =", a: 2 }, { q: "3 groups of 2 =", a: 6 }, { q: "3 groups of 3 =", a: 9 }, { q: "2 groups of 4 =", a: 8 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "4 groups of 3 =", a: 12 }, { q: "3 groups of 5 =", a: 15 }, { q: "10 + 10 =", a: 20 }, { q: "10 + 20 =", a: 30 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "30 + 10 =", a: 40 }, { q: "40 + 30 =", a: 70 }, { q: "20 + 20 =", a: 40 }, { q: "20 - 5 =", a: 15 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "20 - 2 =", a: 18 }, { q: "20 - 10 =", a: 10 }, { q: "20 - 15 =", a: 5 }, { q: "20 - 7 =", a: 13 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "½ + ½ =", a: 1 }, { q: "0.5 + 0.5 =", a: 1 }, { q: "¼ + ¼ =", a: 0.5 }, { q: "0.1 + 0.1 =", a: 0.2 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "half of 20 =", a: 10 }, { q: "half of 14 =", a: 7 }, { q: "half of 18 =", a: 9 }, { q: "4 x 4 =", a: 16 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "10 x 10 =", a: 100 }, { q: "100 - 10 =", a: 90 }, { q: "100 - 20 =", a: 80 }, { q: "100 - 30 =", a: 70 },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ q: "100 - 40 =", a: 60 }, { q: "100 - 50 =", a: 50 }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>const badges = [</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ id: 'first10', name: '🏅 First 10', desc: 'Solve 10 questions correctly' },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ id: 'streak3', name: '🔥 Streak Master', desc: 'Reach a streak of 5' },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ id: 'ninja', name: '🥷 Ninja Hero', desc: 'Score 10+ in Maths Ninja' },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ id: 'dragon', name: '🐉 Dragon Slayer', desc: 'Defeat the Dragon' },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ id: 'rocket', name: '🚀 Rocket Pilot', desc: 'Launch a rocket' },</p>
+<p class="p1"><span class="Apple-converted-space">    </span>{ id: 'master', name: '🧠 Maths Master', desc: 'Solve 50 total questions' }</p>
+<p class="p1"><span class="Apple-converted-space">  </span>];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Game State Variables</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let currentMode = '';</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let currentQuestion = null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let timer = null;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let timeRemaining = 60;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let lives = 3;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let dragonHp = 100;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>let stats = JSON.parse(localStorage.getItem('math_stats')) || { total: 0, streak: 0, pb: {}, unlockedBadges: [] };</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function saveStats() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>localStorage.setItem('math_stats', JSON.stringify(stats));</p>
+<p class="p1"><span class="Apple-converted-space">    </span>updateHeader();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function updateHeader() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('streak-count').innerText = stats.streak;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('total-solved').innerText = stats.total;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function showMenu() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>clearInterval(timer);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('menu-view').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('game-view').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('summary-view').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('badges-view').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function startGame(mode) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>currentMode = mode;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>score = 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>timeRemaining = 60;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>lives = 3;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>dragonHp = 100;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('menu-view').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('game-view').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('mode-pb').innerText = stats.pb[mode] || 0;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (mode === 'speed') {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>timer = setInterval(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>timeRemaining--;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>updateStatus();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (timeRemaining &lt;= 0) endGame();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}, 1000);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>nextQuestion();</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function updateStatus() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const tracker = document.getElementById('game-status-tracker');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (currentMode === 'speed') tracker.innerText = `⏱️ Time: ${timeRemaining}s | Score: ${score}`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else if (currentMode === 'ninja') tracker.innerText = `❤️ Lives: ${lives} | Score: ${score}`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else if (currentMode === 'dragon') tracker.innerText = `🐉 Dragon HP: ${dragonHp} | Score: ${score}`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else if (currentMode === 'rocket') tracker.innerText = `🚀 Rocket Fuel: ${score}/5`;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>else tracker.innerText = `Score: ${score}`;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function nextQuestion() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>updateStatus();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>currentQuestion = questionsList[Math.floor(Math.random() * questionsList.length)];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('question-text').innerText = `${currentQuestion.q} ?`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>// Generate Multiple Choices</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let choices = [currentQuestion.a];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>while (choices.length &lt; 4) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let offset = (Math.floor(Math.random() * 5) + 1) * (Math.random() &gt; 0.5 ? 1 : -1);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>let wrong = typeof currentQuestion.a === 'number' ? Number((currentQuestion.a + offset).toFixed(1)) : 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (wrong &gt;= 0 &amp;&amp; !choices.includes(wrong)) choices.push(wrong);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>choices.sort(() =&gt; Math.random() - 0.5);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const container = document.getElementById('answers-container');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>container.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">    </span>choices.forEach(choice =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const btn = document.createElement('button');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.className = 'ans-btn';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.innerText = choice;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>btn.onclick = () =&gt; checkAnswer(choice);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>container.appendChild(btn);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function checkAnswer(selected) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (selected === currentQuestion.a) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>score++;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>stats.total++;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>stats.streak++;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (currentMode === 'dragon') dragonHp -= 20;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (currentMode === 'dragon' &amp;&amp; dragonHp &lt;= 0) { unlockBadge('dragon'); endGame(); return; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (currentMode === 'rocket' &amp;&amp; score &gt;= 5) { unlockBadge('rocket'); endGame(); return; }</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>// Check General Badges</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (stats.total &gt;= 10) unlockBadge('first10');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (stats.streak &gt;= 5) unlockBadge('streak3');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (stats.total &gt;= 50) unlockBadge('master');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (currentMode === 'ninja' &amp;&amp; score &gt;= 10) unlockBadge('ninja');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveStats();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>nextQuestion();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>stats.streak = 0;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveStats();</p>
+<p class="p1"><span class="Apple-converted-space">      </span>if (currentMode === 'ninja') {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>lives--;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (lives &lt;= 0) { endGame(); return; }</p>
+<p class="p1"><span class="Apple-converted-space">      </span>}</p>
+<p class="p1"><span class="Apple-converted-space">      </span>nextQuestion();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function unlockBadge(id) {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (!stats.unlockedBadges.includes(id)) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>stats.unlockedBadges.push(id);</p>
+<p class="p1"><span class="Apple-converted-space">      </span>saveStats();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function endGame() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>clearInterval(timer);</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('game-view').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('summary-view').classList.remove('hidden');</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>const previousPb = stats.pb[currentMode] || 0;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>let newPb = false;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (score &gt; previousPb) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>stats.pb[currentMode] = score;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>newPb = true;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>confetti({ particleCount: 100, spread: 70, origin: { y: 0.6 } });</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>saveStats();</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('final-score').innerText = score;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('final-pb').innerText = stats.pb[currentMode];</p>
+<p class="p1"><span class="Apple-converted-space">    </span>document.getElementById('pb-celebration').classList.toggle('hidden', !newPb);</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>function toggleBadges() {</p>
+<p class="p1"><span class="Apple-converted-space">    </span>const modal = document.getElementById('badges-view');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>if (modal.classList.contains('hidden')) {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>const grid = document.getElementById('badges-grid');</p>
+<p class="p1"><span class="Apple-converted-space">      </span>grid.innerHTML = '';</p>
+<p class="p1"><span class="Apple-converted-space">      </span>badges.forEach(b =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const isUnlocked = stats.unlockedBadges.includes(b.id);</p>
+<p class="p1"><span class="Apple-converted-space">        </span>grid.innerHTML += `</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;div class="badge-item ${isUnlocked ? 'unlocked' : ''}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="badge-icon"&gt;${b.name.split(' ')[0]}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="badge-title"&gt;${b.name}&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;p style="font-size:0.7rem; color:#6B7280; margin-top:2px;"&gt;${b.desc}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">      </span>});</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">      </span>modal.classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">  </span>// Initial setup</p>
+<p class="p1"><span class="Apple-converted-space">  </span>updateHeader();</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
